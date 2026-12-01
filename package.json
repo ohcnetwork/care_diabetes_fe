@@ -1,0 +1,52 @@
+{
+  "name": "care_diabetes_fe",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CARE plug that trims CARE down to a lite build for diabetes clinics",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohcnetwork/care_diabetes_fe.git"
+  },
+  "portless": {
+    "name": "care-diabetes",
+    "script": "dev"
+  },
+  "scripts": {
+    "dev": "vite build && concurrently -k -n build,serve \"vite build --watch\" \"vite preview\"",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "format": "prettier . --write"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "1.170.46"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.26.0",
+    "@originjs/vite-plugin-federation": "^1.4.1",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.26.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.1.0",
+    "prettier": "^3.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.32.1",
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=22.9.0"
+  }
+}
