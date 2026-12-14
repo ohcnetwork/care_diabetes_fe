@@ -1,21 +1,30 @@
+import { createElement } from "react";
+
 import FacilityOverviewRedirect from "@/components/FacilityOverviewRedirect";
+import { DEFAULT_HIDDEN_NAV_ITEMS } from "@/navLinks";
+import SidebarSettings from "@/pages/SidebarSettings";
 import type { PluginManifest } from "@/types";
+
+const SETTINGS_PATH = "/admin/diabetes/sidebar";
 
 const manifest: PluginManifest = {
   plugin: "care_diabetes_fe",
 
-  // The lite facility sidebar keeps Appointments, Search Patients and
-  // Settings. Ids: care_fe docs/care-apps-architecture-note.md.
-  hiddenNavItems: [
-    "facility.overview",
-    "facility.queues",
-    "facility.encounters",
-    "facility.locations",
-    "facility.services",
-    "facility.referrals",
-    "facility.resources",
-    "facility.users",
-    "facility.billing",
+  // The default. An admin changes it on SETTINGS_PATH, which saves
+  // `hidden_nav_items` to the plug config; care_fe uses that list instead.
+  hiddenNavItems: DEFAULT_HIDDEN_NAV_ITEMS,
+
+  routes: {
+    [SETTINGS_PATH]: () => createElement(SidebarSettings),
+  },
+
+  adminNavItems: [
+    {
+      id: "care_diabetes_fe.sidebar",
+      section: "Diabetes",
+      name: "Facility sidebar",
+      url: SETTINGS_PATH,
+    },
   ],
 
   overrides: [
